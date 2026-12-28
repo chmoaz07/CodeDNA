@@ -1,0 +1,31 @@
+{
+  "detections": [
+    {"fixture":"defect","rule":"ARC-01","outcome":"ISSUE_DETECTED","path":"server/link-a.js","line":1},
+    {"fixture":"defect","rule":"MNT-01","outcome":"ISSUE_DETECTED","path":"server/calc.js","line":15},
+    {"fixture":"defect","rule":"MNT-02","outcome":"ISSUE_DETECTED","path":"server/calc.js","line":1},
+    {"fixture":"defect","rule":"MNT-03","outcome":"ISSUE_DETECTED","path":"server/summary-a.js","line":1},
+    {"fixture":"defect","rule":"REL-01","outcome":"POTENTIAL_ISSUE","path":"server/handlers/orders.js","line":3},
+    {"fixture":"defect","rule":"REL-03","outcome":"ISSUE_DETECTED","path":"server/handlers/orders.js","line":6},
+    {"fixture":"defect","rule":"SEC-01","outcome":"POTENTIAL_ISSUE","path":"server/handlers/orders.js","line":2},
+    {"fixture":"defect","rule":"SEC-04","outcome":"POTENTIAL_ISSUE","path":"server/handlers/orders.js","line":5},
+    {"fixture":"defect","rule":"SEC-05","outcome":"PARTIAL_EVIDENCE","path":"client/preview.jsx","line":2}
+  ],
+  "observations":[
+    {"fixture":"clean","rule":"REL-04","outcome":"OBSERVED_CONTROL","path":"server/handlers/orders.js","line":7},
+    {"fixture":"clean","rule":"SEC-02","outcome":"OBSERVED_CONTROL","path":"server/handlers/orders.js","line":6},
+    {"fixture":"clean","rule":"VER-02","outcome":"OBSERVED_CONTROL","path":"server/orders.test.js","line":1},
+    {"fixture":"clean","rule":"VER-03","outcome":"OBSERVED_CONTROL","path":"README.md","line":2},
+    {"fixture":"typeOnly","rule":"REL-04","outcome":"OBSERVED_CONTROL","path":"server/handlers/orders.js","line":7},
+    {"fixture":"typeOnly","rule":"SEC-02","outcome":"OBSERVED_CONTROL","path":"server/handlers/orders.js","line":6},
+    {"fixture":"typeOnly","rule":"VER-02","outcome":"OBSERVED_CONTROL","path":"server/orders.test.js","line":1},
+    {"fixture":"typeOnly","rule":"VER-03","outcome":"OBSERVED_CONTROL","path":"README.md","line":2},
+    {"fixture":"mean","rule":"REL-01","outcome":"POTENTIAL_ISSUE","path":"booking-api/controller.cjs","line":5},
+    {"fixture":"defect","rule":"VER-02","outcome":"OBSERVED_CONTROL","path":"server/orders.test.js","line":1}
+  ],
+  "negativeFixtures":["clean","typeOnly"],
+  "checks":[
+    {"fixture":"clean","verb":"POST","path":"/api/orders","handler":"createOrder","handlerFile":"server/handlers/orders.js","handlerLine":5,"model":"Order","operation":"create"},
+    {"fixture":"mean","verb":"POST","path":"/api/bookings","handler":"book","handlerFile":"booking-api/controller.cjs","handlerLine":5,"model":"bookings","operation":"insertOne"},
+    {"fixture":"workspace","verb":"POST","path":"/api/orders","handler":"createOrder","handlerFile":"services/purchase/handlers/orders.js","handlerLine":2,"model":"Order","operation":"create"}
+  ]
+}

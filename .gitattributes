@@ -1,0 +1,6 @@
+* text=auto
+*.bat text eol=crlf
+*.sh text eol=lf
+*.zip binary
+*.png binary
+server/src/tests/fixtures/phase3-eval/dataset.json -text

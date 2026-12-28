@@ -1,0 +1,19 @@
+/* src/components/DashboardLayout.css */
+/* Clean scrollbar styling for desktop/mobile sidebar navigation */
+
+aside nav::-webkit-scrollbar {
+  width: 4px;
+}
+
+aside nav::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+aside nav::-webkit-scrollbar-thumb {
+  background: rgba(161, 161, 170, 0.16);
+  border-radius: 9999px;
+}
+
+aside nav::-webkit-scrollbar-thumb:hover {
+  background: rgba(161, 161, 170, 0.28);
+}

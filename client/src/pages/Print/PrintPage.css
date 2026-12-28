@@ -1,0 +1,87 @@
+/* src/pages/Print/PrintPage.css
+ * High-precision A4 Print Stylesheet for CodeDNA Forensic Audit Reports
+ */
+
+@page codedna-a4 {
+  size: A4 portrait;
+  margin: 10mm;
+}
+
+.print-page-wrapper {
+  background-color: #f1f5f9;
+}
+
+.print-report-canvas {
+  page: codedna-a4;
+  background-color: #ffffff !important;
+  color: #0f172a !important;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  line-height: 1.4;
+  box-sizing: border-box;
+}
+
+.print-report-canvas * {
+  color-scheme: light !important;
+  -webkit-print-color-adjust: exact !important;
+  print-color-adjust: exact !important;
+}
+
+.page-break {
+  page-break-after: always;
+  break-after: page;
+}
+
+.avoid-break {
+  page-break-inside: avoid;
+  break-inside: avoid;
+}
+
+/* Ensure clean tables */
+.print-report-canvas table {
+  border-collapse: collapse;
+  width: 100%;
+}
+
+.print-report-canvas th {
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.print-report-canvas pre {
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+
+/* Print Media Query — scoped cleanly so it never leaks to dark SPA pages */
+@media print {
+  html:has(.print-report-canvas),
+  body:has(.print-report-canvas) {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .print-page-wrapper .no-print {
+    display: none !important;
+  }
+
+  .print-page-wrapper {
+    background: #ffffff !important;
+    padding: 0 !important;
+  }
+
+  .print-report-canvas {
+    max-width: 100% !important;
+    width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    box-shadow: none !important;
+    border: none !important;
+  }
+
+  .report-page {
+    min-height: auto;
+  }
+}

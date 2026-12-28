@@ -1,0 +1,639 @@
+{
+  "c01-clean-mern-shop": {
+    "status": "SUPPORTED",
+    "stack": "MERN",
+    "origin": "synthetic-benchmark",
+    "license": "internal-codedna",
+    "workflows": [
+      {
+        "method": "GET",
+        "path": "/api/products",
+        "status": "RESOLVED",
+        "middleware": false,
+        "serviceChain": false,
+        "db": true,
+        "requiredKinds": ["ui_component", "frontend_handler", "http_request", "express_endpoint", "route_handler", "mongo_operation", "mongoose_model"],
+        "criticalEntities": [
+          { "kind": "ui_component", "symbol": "ShopPage", "path": "client/src/pages/ShopPage.jsx" },
+          { "kind": "express_endpoint", "method": "GET", "endpointPath": "/api/products", "path": "server/routes/productRoutes.js" },
+          { "kind": "route_handler", "symbol": "listProducts", "path": "server/controllers/productController.js" },
+          { "kind": "mongoose_model", "symbol": "Product", "path": "server/models/Product.js" }
+        ]
+      },
+      {
+        "method": "POST",
+        "path": "/api/orders",
+        "status": "RESOLVED",
+        "middleware": true,
+        "serviceChain": false,
+        "db": true,
+        "requiredKinds": ["ui_component", "frontend_handler", "http_request", "express_endpoint", "express_middleware", "route_handler", "mongo_operation", "mongoose_model"],
+        "criticalEntities": [
+          { "kind": "ui_component", "symbol": "ShopPage", "path": "client/src/pages/ShopPage.jsx" },
+          { "kind": "express_endpoint", "method": "POST", "endpointPath": "/api/orders", "path": "server/routes/orderRoutes.js" },
+          { "kind": "express_middleware", "symbol": "protect", "path": "server/middleware/authMiddleware.js" },
+          { "kind": "mongoose_model", "symbol": "Order", "path": "server/models/Order.js" }
+        ]
+      }
+    ],
+    "relations": [
+      ["http_request", "matches_endpoint", "express_endpoint"],
+      ["express_route", "handled_by", "route_handler"],
+      ["express_route", "uses_middleware", "express_middleware"],
+      ["mongo_operation", "targets_data", "mongoose_model"]
+    ],
+    "identityRelations": [
+      {
+        "from": { "kind": "http_request", "method": "GET", "endpointPath": "/api/products", "path": "client/src/store/shopSlice.js" },
+        "relationType": "matches_endpoint",
+        "to": { "kind": "express_endpoint", "method": "GET", "endpointPath": "/api/products", "path": "server/routes/productRoutes.js" }
+      },
+      {
+        "from": { "kind": "express_route", "method": "GET", "path": "server/routes/productRoutes.js" },
+        "relationType": "handled_by",
+        "to": { "kind": "route_handler", "symbol": "listProducts", "path": "server/controllers/productController.js" }
+      },
+      {
+        "from": { "kind": "express_route", "method": "POST", "path": "server/routes/orderRoutes.js" },
+        "relationType": "uses_middleware",
+        "to": { "kind": "express_middleware", "symbol": "protect", "path": "server/middleware/authMiddleware.js" }
+      },
+      {
+        "from": { "kind": "mongo_operation", "symbol": "find", "path": "server/controllers/productController.js" },
+        "relationType": "targets_data",
+        "to": { "kind": "mongoose_model", "symbol": "Product", "path": "server/models/Product.js" }
+      }
+    ]
+  },
+  "c02-mean-clinic-di": {
+    "status": "SUPPORTED",
+    "stack": "MEAN",
+    "origin": "synthetic-corpus",
+    "license": "internal-codedna",
+    "workflows": [
+      {
+        "method": "GET",
+        "path": "/api/bookings",
+        "status": "RESOLVED",
+        "middleware": false,
+        "serviceChain": false,
+        "db": true,
+        "requiredKinds": ["ui_component", "angular_template", "ui_event", "frontend_handler", "http_request", "express_endpoint", "route_handler", "mongo_operation", "mongo_collection"],
+        "criticalEntities": [
+          { "kind": "ui_component", "symbol": "ClinicBookingComponent", "path": "src/app/clinic-booking.component.ts" },
+          { "kind": "express_endpoint", "method": "GET", "endpointPath": "/api/bookings", "path": "server/index.ts" },
+          { "kind": "route_handler", "symbol": "listBookings", "path": "server/controllers/booking.controller.ts" },
+          { "kind": "mongo_collection", "symbol": "bookings", "path": "server/controllers/booking.controller.ts" }
+        ]
+      },
+      {
+        "method": "POST",
+        "path": "/api/bookings",
+        "status": "RESOLVED",
+        "middleware": true,
+        "serviceChain": false,
+        "db": true,
+        "requiredKinds": ["ui_component", "angular_template", "ui_event", "frontend_handler", "http_request", "express_endpoint", "express_middleware", "route_handler", "mongo_operation", "mongo_collection"],
+        "criticalEntities": [
+          { "kind": "express_middleware", "symbol": "requireClinicAuth", "path": "server/middleware/auth.ts" },
+          { "kind": "route_handler", "symbol": "createBooking", "path": "server/controllers/booking.controller.ts" },
+          { "kind": "mongo_collection", "symbol": "bookings", "path": "server/controllers/booking.controller.ts" }
+        ]
+      }
+    ],
+    "relations": [
+      ["ui_component", "uses_template", "angular_template"],
+      ["angular_template", "contains_event", "ui_event"],
+      ["http_request", "matches_endpoint", "express_endpoint"],
+      ["express_route", "uses_middleware", "express_middleware"],
+      ["express_route", "handled_by", "route_handler"],
+      ["mongo_operation", "targets_data", "mongo_collection"]
+    ],
+    "identityRelations": [
+      {
+        "from": { "kind": "ui_component", "symbol": "ClinicBookingComponent", "path": "src/app/clinic-booking.component.ts" },
+        "relationType": "uses_template",
+        "to": { "kind": "angular_template", "path": "src/app/clinic-booking.component.html" }
+      },
+      {
+        "from": { "kind": "angular_template", "path": "src/app/clinic-booking.component.html" },
+        "relationType": "contains_event",
+        "to": { "kind": "ui_event", "symbol": "submitBooking", "path": "src/app/clinic-booking.component.html" }
+      },
+      {
+        "from": { "kind": "http_request", "method": "POST", "endpointPath": "/api/bookings", "path": "src/app/services/booking.service.ts" },
+        "relationType": "matches_endpoint",
+        "to": { "kind": "express_endpoint", "method": "POST", "endpointPath": "/api/bookings", "path": "server/index.ts" }
+      },
+      {
+        "from": { "kind": "express_route", "method": "POST", "path": "server/index.ts" },
+        "relationType": "uses_middleware",
+        "to": { "kind": "express_middleware", "symbol": "requireClinicAuth", "path": "server/middleware/auth.ts" }
+      },
+      {
+        "from": { "kind": "express_route", "method": "GET", "path": "server/index.ts" },
+        "relationType": "handled_by",
+        "to": { "kind": "route_handler", "symbol": "listBookings", "path": "server/controllers/booking.controller.ts" }
+      },
+      {
+        "from": { "kind": "mongo_operation", "symbol": "find", "path": "server/controllers/booking.controller.ts" },
+        "relationType": "targets_data",
+        "to": { "kind": "mongo_collection", "symbol": "bookings", "path": "server/controllers/booking.controller.ts" }
+      }
+    ]
+  },
+  "c03-mern-chat-env-axios": {
+    "status": "SUPPORTED",
+    "stack": "MERN",
+    "origin": "synthetic-realworld-equivalent",
+    "license": "internal-codedna",
+    "workflows": [
+      {
+        "method": "POST",
+        "path": "/api/chat",
+        "status": "RESOLVED",
+        "middleware": false,
+        "serviceChain": false,
+        "db": true,
+        "requiredKinds": ["ui_component", "frontend_handler", "http_request", "express_endpoint", "route_handler", "mongo_operation", "mongoose_model"],
+        "criticalEntities": [
+          { "kind": "express_endpoint", "method": "POST", "endpointPath": "/api/chat", "path": "backend/routes/chatRoutes.js" },
+          { "kind": "mongoose_model", "symbol": "Chat", "path": "backend/models/Chat.js" }
+        ]
+      },
+      {
+        "method": "PUT",
+        "path": "/api/chat/rename",
+        "status": "RESOLVED",
+        "middleware": false,
+        "serviceChain": false,
+        "db": true,
+        "requiredKinds": ["ui_component", "frontend_handler", "http_request", "express_endpoint", "route_handler", "mongo_operation", "mongoose_model"],
+        "criticalEntities": [
+          { "kind": "express_endpoint", "method": "PUT", "endpointPath": "/api/chat/rename", "path": "backend/routes/chatRoutes.js" },
+          { "kind": "mongoose_model", "symbol": "Chat", "path": "backend/models/Chat.js" }
+        ]
+      }
+    ],
+    "forbiddenInternalMatches": ["api.cloudinary.com"],
+    "relations": [
+      ["http_request", "matches_endpoint", "express_endpoint"],
+      ["express_route", "handled_by", "route_handler"],
+      ["mongo_operation", "targets_data", "mongoose_model"]
+    ],
+    "identityRelations": [
+      {
+        "from": { "kind": "http_request", "method": "POST", "endpointPath": "/api/chat", "path": "frontend/src/api/chatApi.js" },
+        "relationType": "matches_endpoint",
+        "to": { "kind": "express_endpoint", "method": "POST", "endpointPath": "/api/chat", "path": "backend/routes/chatRoutes.js" }
+      },
+      {
+        "from": { "kind": "http_request", "method": "PUT", "endpointPath": "/api/chat/rename", "path": "frontend/src/api/chatApi.js" },
+        "relationType": "matches_endpoint",
+        "to": { "kind": "express_endpoint", "method": "PUT", "endpointPath": "/api/chat/rename", "path": "backend/routes/chatRoutes.js" }
+      },
+      {
+        "from": { "kind": "mongo_operation", "symbol": "create", "path": "backend/controllers/chatController.js" },
+        "relationType": "targets_data",
+        "to": { "kind": "mongoose_model", "symbol": "Chat", "path": "backend/models/Chat.js" }
+      }
+    ]
+  },
+  "c04-layered-di-service-repo": {
+    "status": "SUPPORTED",
+    "stack": "MERN",
+    "origin": "synthetic-corpus",
+    "license": "internal-codedna",
+    "workflows": [
+      {
+        "method": "GET",
+        "path": "/api/orders",
+        "status": "RESOLVED",
+        "middleware": false,
+        "serviceChain": true,
+        "db": true,
+        "requiredKinds": ["ui_component", "frontend_handler", "http_request", "express_endpoint", "route_handler", "backend_service", "mongo_operation", "mongoose_model"],
+        "criticalEntities": [
+          { "kind": "express_endpoint", "method": "GET", "endpointPath": "/api/orders", "path": "server/routes/orderRoutes.js" },
+          { "kind": "route_handler", "symbol": "OrderController.listOrders", "path": "server/controllers/orderController.js" },
+          { "kind": "backend_service", "symbol": "OrderRepository.findAll", "path": "server/repositories/orderRepository.js" },
+          { "kind": "mongoose_model", "symbol": "Order", "path": "server/models/Order.js" }
+        ]
+      },
+      {
+        "method": "POST",
+        "path": "/api/orders",
+        "status": "RESOLVED",
+        "middleware": false,
+        "serviceChain": true,
+        "db": true,
+        "requiredKinds": ["ui_component", "frontend_handler", "http_request", "express_endpoint", "route_handler", "backend_service", "mongo_operation", "mongoose_model"],
+        "criticalEntities": [
+          { "kind": "express_endpoint", "method": "POST", "endpointPath": "/api/orders", "path": "server/routes/orderRoutes.js" },
+          { "kind": "route_handler", "symbol": "OrderController.createOrder", "path": "server/controllers/orderController.js" },
+          { "kind": "backend_service", "symbol": "OrderRepository.insert", "path": "server/repositories/orderRepository.js" },
+          { "kind": "mongoose_model", "symbol": "Order", "path": "server/models/Order.js" }
+        ]
+      }
+    ],
+    "relations": [
+      ["http_request", "matches_endpoint", "express_endpoint"],
+      ["express_route", "handled_by", "route_handler"],
+      ["route_handler", "contains_call", "service_call"],
+      ["service_call", "calls_symbol", "backend_service"],
+      ["backend_service", "performs_operation", "mongo_operation"],
+      ["mongo_operation", "targets_data", "mongoose_model"]
+    ],
+    "identityRelations": [
+      {
+        "from": { "kind": "http_request", "method": "POST", "endpointPath": "/api/orders", "path": "client/src/OrdersPanel.jsx" },
+        "relationType": "matches_endpoint",
+        "to": { "kind": "express_endpoint", "method": "POST", "endpointPath": "/api/orders", "path": "server/routes/orderRoutes.js" }
+      },
+      {
+        "from": { "kind": "express_route", "method": "POST", "path": "server/routes/orderRoutes.js" },
+        "relationType": "handled_by",
+        "to": { "kind": "route_handler", "symbol": "OrderController.createOrder", "path": "server/controllers/orderController.js" }
+      },
+      {
+        "from": { "kind": "service_call", "symbol": "OrderRepository.insert", "path": "server/services/orderService.js" },
+        "relationType": "calls_symbol",
+        "to": { "kind": "backend_service", "symbol": "OrderRepository.insert", "path": "server/repositories/orderRepository.js" }
+      },
+      {
+        "from": { "kind": "backend_service", "symbol": "OrderRepository.insert", "path": "server/repositories/orderRepository.js" },
+        "relationType": "performs_operation",
+        "to": { "kind": "mongo_operation", "symbol": "create", "path": "server/repositories/orderRepository.js" }
+      },
+      {
+        "from": { "kind": "mongo_operation", "symbol": "create", "path": "server/repositories/orderRepository.js" },
+        "relationType": "targets_data",
+        "to": { "kind": "mongoose_model", "symbol": "Order", "path": "server/models/Order.js" }
+      }
+    ]
+  },
+  "c05-ts-aliases-vite-reexport": {
+    "status": "SUPPORTED",
+    "stack": "MERN",
+    "origin": "synthetic-corpus",
+    "license": "internal-codedna",
+    "workflows": [
+      {
+        "method": "GET",
+        "path": "/api/tasks",
+        "status": "RESOLVED",
+        "middleware": false,
+        "serviceChain": false,
+        "db": true,
+        "requiredKinds": ["ui_component", "frontend_handler", "http_request", "express_endpoint", "route_handler", "mongo_operation", "mongoose_model"],
+        "criticalEntities": [
+          { "kind": "express_endpoint", "method": "GET", "endpointPath": "/api/tasks", "path": "server/src/index.ts" },
+          { "kind": "route_handler", "symbol": "getAllTasks", "path": "server/src/controllers/task.handlers.ts" },
+          { "kind": "mongoose_model", "symbol": "Task", "path": "server/src/models/Task.ts" }
+        ]
+      },
+      {
+        "method": "POST",
+        "path": "/api/tasks",
+        "status": "RESOLVED",
+        "middleware": false,
+        "serviceChain": false,
+        "db": true,
+        "requiredKinds": ["ui_component", "frontend_handler", "http_request", "express_endpoint", "route_handler", "mongo_operation", "mongoose_model"],
+        "criticalEntities": [
+          { "kind": "express_endpoint", "method": "POST", "endpointPath": "/api/tasks", "path": "server/src/index.ts" },
+          { "kind": "route_handler", "symbol": "addTask", "path": "server/src/controllers/task.handlers.ts" },
+          { "kind": "mongoose_model", "symbol": "Task", "path": "server/src/models/Task.ts" }
+        ]
+      }
+    ],
+    "relations": [
+      ["http_request", "matches_endpoint", "express_endpoint"],
+      ["express_route", "handled_by", "route_handler"],
+      ["mongo_operation", "targets_data", "mongoose_model"]
+    ],
+    "identityRelations": [
+      {
+        "from": { "kind": "http_request", "method": "GET", "endpointPath": "/api/tasks", "path": "client/src/api/tasks.client.ts" },
+        "relationType": "matches_endpoint",
+        "to": { "kind": "express_endpoint", "method": "GET", "endpointPath": "/api/tasks", "path": "server/src/index.ts" }
+      },
+      {
+        "from": { "kind": "express_route", "method": "POST", "path": "server/src/index.ts" },
+        "relationType": "handled_by",
+        "to": { "kind": "route_handler", "symbol": "addTask", "path": "server/src/controllers/task.handlers.ts" }
+      },
+      {
+        "from": { "kind": "mongo_operation", "symbol": "find", "path": "server/src/controllers/task.handlers.ts" },
+        "relationType": "targets_data",
+        "to": { "kind": "mongoose_model", "symbol": "Task", "path": "server/src/models/Task.ts" }
+      }
+    ]
+  },
+  "c06-env-axios-nested-middleware": {
+    "status": "SUPPORTED",
+    "stack": "MERN",
+    "origin": "synthetic-corpus",
+    "license": "internal-codedna",
+    "workflows": [
+      {
+        "method": "GET",
+        "path": "/api/v1/invoices",
+        "status": "RESOLVED",
+        "middleware": true,
+        "serviceChain": true,
+        "db": true,
+        "requiredKinds": ["ui_component", "frontend_handler", "http_request", "express_endpoint", "express_middleware", "route_handler", "backend_service", "mongo_operation", "mongoose_model"],
+        "criticalEntities": [
+          { "kind": "express_endpoint", "method": "GET", "endpointPath": "/api/v1/invoices", "path": "backend/routes/invoiceRoutes.js" },
+          { "kind": "express_middleware", "symbol": "authenticate", "path": "backend/middleware/guards.js" },
+          { "kind": "route_handler", "symbol": "listInvoices", "path": "backend/controllers/invoiceController.js" },
+          { "kind": "mongoose_model", "symbol": "Invoice", "path": "backend/models/Invoice.js" }
+        ]
+      },
+      {
+        "method": "POST",
+        "path": "/api/v1/invoices/:dynamic/pay",
+        "status": "RESOLVED",
+        "middleware": true,
+        "serviceChain": true,
+        "db": true,
+        "requiredKinds": ["ui_component", "frontend_handler", "http_request", "express_endpoint", "express_middleware", "route_handler", "backend_service", "mongo_operation", "mongoose_model"],
+        "criticalEntities": [
+          { "kind": "express_endpoint", "method": "POST", "endpointPath": "/api/v1/invoices/:dynamic/pay", "path": "backend/routes/invoiceRoutes.js" },
+          { "kind": "express_middleware", "symbol": "validatePayment", "path": "backend/middleware/guards.js" },
+          { "kind": "route_handler", "symbol": "payInvoiceHandler", "path": "backend/controllers/invoiceController.js" },
+          { "kind": "mongoose_model", "symbol": "Invoice", "path": "backend/models/Invoice.js" }
+        ]
+      }
+    ],
+    "relations": [
+      ["http_request", "matches_endpoint", "express_endpoint"],
+      ["express_route", "uses_middleware", "express_middleware"],
+      ["express_route", "handled_by", "route_handler"],
+      ["service_call", "calls_symbol", "backend_service"],
+      ["backend_service", "performs_operation", "mongo_operation"],
+      ["mongo_operation", "targets_data", "mongoose_model"]
+    ],
+    "identityRelations": [
+      {
+        "from": { "kind": "http_request", "method": "POST", "endpointPath": "/api/v1/invoices/:dynamic/pay", "path": "frontend/src/api/invoices.js" },
+        "relationType": "matches_endpoint",
+        "to": { "kind": "express_endpoint", "method": "POST", "endpointPath": "/api/v1/invoices/:dynamic/pay", "path": "backend/routes/invoiceRoutes.js" }
+      },
+      {
+        "from": { "kind": "express_route", "method": "GET", "path": "backend/routes/invoiceRoutes.js" },
+        "relationType": "uses_middleware",
+        "to": { "kind": "express_middleware", "symbol": "authenticate", "path": "backend/middleware/guards.js" }
+      },
+      {
+        "from": { "kind": "express_route", "method": "POST", "path": "backend/routes/invoiceRoutes.js" },
+        "relationType": "uses_middleware",
+        "to": { "kind": "express_middleware", "symbol": "validatePayment", "path": "backend/middleware/guards.js" }
+      },
+      {
+        "from": { "kind": "express_route", "method": "POST", "path": "backend/routes/invoiceRoutes.js" },
+        "relationType": "handled_by",
+        "to": { "kind": "route_handler", "symbol": "payInvoiceHandler", "path": "backend/controllers/invoiceController.js" }
+      },
+      {
+        "from": { "kind": "backend_service", "symbol": "markPaid", "path": "backend/services/invoiceService.js" },
+        "relationType": "performs_operation",
+        "to": { "kind": "mongo_operation", "symbol": "findOneAndUpdate", "path": "backend/services/invoiceService.js" }
+      }
+    ]
+  },
+  "c07-cjs-spread-multi-hop": {
+    "status": "SUPPORTED",
+    "stack": "MERN",
+    "origin": "synthetic-corpus",
+    "license": "internal-codedna",
+    "workflows": [
+      {
+        "method": "GET",
+        "path": "/api/tickets",
+        "status": "RESOLVED",
+        "middleware": false,
+        "serviceChain": true,
+        "db": true,
+        "requiredKinds": ["ui_component", "frontend_handler", "http_request", "express_endpoint", "route_handler", "backend_service", "mongo_operation", "mongo_collection"],
+        "criticalEntities": [
+          { "kind": "route_handler", "symbol": "listTickets", "path": "server/controllers/ticketHandlers.js" },
+          { "kind": "backend_service", "symbol": "readTickets", "path": "server/services/ticketService.js" },
+          { "kind": "mongo_collection", "symbol": "tickets", "path": "server/services/ticketService.js" }
+        ]
+      },
+      {
+        "method": "POST",
+        "path": "/api/tickets",
+        "status": "RESOLVED",
+        "middleware": false,
+        "serviceChain": true,
+        "db": true,
+        "requiredKinds": ["ui_component", "frontend_handler", "http_request", "express_endpoint", "route_handler", "backend_service", "mongo_operation", "mongo_collection"],
+        "criticalEntities": [
+          { "kind": "route_handler", "symbol": "createTicket", "path": "server/controllers/ticketHandlers.js" },
+          { "kind": "backend_service", "symbol": "openTicket", "path": "server/services/ticketService.js" },
+          { "kind": "mongo_collection", "symbol": "tickets", "path": "server/services/ticketService.js" }
+        ]
+      }
+    ],
+    "relations": [
+      ["http_request", "matches_endpoint", "express_endpoint"],
+      ["express_route", "handled_by", "route_handler"],
+      ["service_call", "calls_symbol", "backend_service"],
+      ["backend_service", "performs_operation", "mongo_operation"],
+      ["mongo_operation", "targets_data", "mongo_collection"]
+    ],
+    "identityRelations": [
+      {
+        "from": { "kind": "http_request", "method": "GET", "endpointPath": "/api/tickets", "path": "client/src/Tickets.jsx" },
+        "relationType": "matches_endpoint",
+        "to": { "kind": "express_endpoint", "method": "GET", "endpointPath": "/api/tickets", "path": "server/index.js" }
+      },
+      {
+        "from": { "kind": "express_route", "method": "POST", "path": "server/index.js" },
+        "relationType": "handled_by",
+        "to": { "kind": "route_handler", "symbol": "createTicket", "path": "server/controllers/ticketHandlers.js" }
+      },
+      {
+        "from": { "kind": "service_call", "symbol": "openTicket", "path": "server/controllers/ticketHandlers.js" },
+        "relationType": "calls_symbol",
+        "to": { "kind": "backend_service", "symbol": "openTicket", "path": "server/services/ticketService.js" }
+      },
+      {
+        "from": { "kind": "mongo_operation", "symbol": "insertOne", "path": "server/services/ticketService.js" },
+        "relationType": "targets_data",
+        "to": { "kind": "mongo_collection", "symbol": "tickets", "path": "server/services/ticketService.js" }
+      }
+    ]
+  },
+  "c08-mean-modern-signals-rx": {
+    "status": "SUPPORTED",
+    "stack": "MEAN",
+    "origin": "synthetic-corpus",
+    "license": "internal-codedna",
+    "workflows": [
+      {
+        "method": "GET",
+        "path": "/api/shipments",
+        "status": "RESOLVED",
+        "middleware": false,
+        "serviceChain": false,
+        "db": true,
+        "requiredKinds": ["ui_component", "angular_template", "ui_event", "frontend_handler", "http_request", "express_endpoint", "route_handler", "mongo_operation", "mongoose_model"],
+        "criticalEntities": [
+          { "kind": "ui_component", "symbol": "ShipmentsComponent", "path": "src/app/shipments.component.ts" },
+          { "kind": "express_endpoint", "method": "GET", "endpointPath": "/api/shipments", "path": "server/routes/shipment.routes.ts" },
+          { "kind": "mongoose_model", "symbol": "Shipment", "path": "server/models/shipment.model.ts" }
+        ]
+      },
+      {
+        "method": "POST",
+        "path": "/api/shipments",
+        "status": "RESOLVED",
+        "middleware": false,
+        "serviceChain": false,
+        "db": true,
+        "requiredKinds": ["ui_component", "angular_template", "ui_event", "frontend_handler", "http_request", "express_endpoint", "route_handler", "mongo_operation", "mongoose_model"],
+        "criticalEntities": [
+          { "kind": "ui_component", "symbol": "ShipmentsComponent", "path": "src/app/shipments.component.ts" },
+          { "kind": "express_endpoint", "method": "POST", "endpointPath": "/api/shipments", "path": "server/routes/shipment.routes.ts" },
+          { "kind": "mongoose_model", "symbol": "Shipment", "path": "server/models/shipment.model.ts" }
+        ]
+      }
+    ],
+    "relations": [
+      ["ui_component", "uses_template", "angular_template"],
+      ["angular_template", "contains_event", "ui_event"],
+      ["http_request", "matches_endpoint", "express_endpoint"],
+      ["express_route", "handled_by", "route_handler"],
+      ["mongo_operation", "targets_data", "mongoose_model"]
+    ],
+    "identityRelations": [
+      {
+        "from": { "kind": "ui_component", "symbol": "ShipmentsComponent", "path": "src/app/shipments.component.ts" },
+        "relationType": "uses_template",
+        "to": { "kind": "angular_template", "path": "src/app/shipments.component.html" }
+      },
+      {
+        "from": { "kind": "http_request", "method": "POST", "endpointPath": "/api/shipments", "path": "src/app/services/shipment.service.ts" },
+        "relationType": "matches_endpoint",
+        "to": { "kind": "express_endpoint", "method": "POST", "endpointPath": "/api/shipments", "path": "server/routes/shipment.routes.ts" }
+      },
+      {
+        "from": { "kind": "mongo_operation", "symbol": "create", "path": "server/routes/shipment.routes.ts" },
+        "relationType": "targets_data",
+        "to": { "kind": "mongoose_model", "symbol": "Shipment", "path": "server/models/shipment.model.ts" }
+      }
+    ]
+  },
+  "c09-enterprise-rtk-crud": {
+    "status": "SUPPORTED",
+    "stack": "MERN",
+    "origin": "synthetic-corpus",
+    "license": "internal-codedna",
+    "workflows": [
+      {
+        "method": "GET",
+        "path": "/api/catalog",
+        "status": "RESOLVED",
+        "middleware": false,
+        "serviceChain": false,
+        "db": true,
+        "requiredKinds": ["ui_component", "frontend_handler", "http_request", "express_endpoint", "route_handler", "mongo_operation", "mongoose_model"],
+        "criticalEntities": [
+          { "kind": "express_endpoint", "method": "GET", "endpointPath": "/api/catalog", "path": "server/index.js" },
+          { "kind": "mongoose_model", "symbol": "CatalogItem", "path": "server/models/CatalogItem.js" }
+        ]
+      },
+      {
+        "method": "POST",
+        "path": "/api/catalog",
+        "status": "RESOLVED",
+        "middleware": true,
+        "serviceChain": false,
+        "db": true,
+        "requiredKinds": ["ui_component", "frontend_handler", "http_request", "express_endpoint", "express_middleware", "route_handler", "mongo_operation", "mongoose_model"],
+        "criticalEntities": [
+          { "kind": "express_endpoint", "method": "POST", "endpointPath": "/api/catalog", "path": "server/index.js" },
+          { "kind": "express_middleware", "symbol": "module.exports", "path": "server/middleware/requireAdmin.js" },
+          { "kind": "mongoose_model", "symbol": "CatalogItem", "path": "server/models/CatalogItem.js" }
+        ]
+      }
+    ],
+    "relations": [
+      ["http_request", "matches_endpoint", "express_endpoint"],
+      ["express_route", "uses_middleware", "express_middleware"],
+      ["express_route", "handled_by", "route_handler"],
+      ["mongo_operation", "targets_data", "mongoose_model"]
+    ],
+    "identityRelations": [
+      {
+        "from": { "kind": "http_request", "method": "POST", "endpointPath": "/api/catalog", "path": "client/src/CatalogPage.jsx" },
+        "relationType": "matches_endpoint",
+        "to": { "kind": "express_endpoint", "method": "POST", "endpointPath": "/api/catalog", "path": "server/index.js" }
+      },
+      {
+        "from": { "kind": "express_route", "method": "POST", "path": "server/index.js" },
+        "relationType": "uses_middleware",
+        "to": { "kind": "express_middleware", "path": "server/middleware/requireAdmin.js" }
+      }
+    ]
+  },
+  "c10-ambiguous-non-fabrication": {
+    "status": "INSUFFICIENT_EVIDENCE",
+    "stack": null,
+    "origin": "synthetic-negative-control",
+    "license": "internal-codedna",
+    "workflows": [],
+    "forbidAnyResolvedWorkflow": true,
+    "forbidEndpointMatches": true,
+    "relations": [],
+    "identityRelations": []
+  },
+  "c11-partial-no-database": {
+    "status": "PARTIALLY_SUPPORTED",
+    "stack": null,
+    "origin": "synthetic-partial-control",
+    "license": "internal-codedna",
+    "workflows": [
+      {
+        "method": "POST",
+        "path": "/api/feedback",
+        "status": "PARTIALLY_RESOLVED",
+        "middleware": false,
+        "serviceChain": false,
+        "db": false,
+        "requiredKinds": ["ui_component", "frontend_handler", "http_request", "express_endpoint", "route_handler"],
+        "criticalEntities": [
+          { "kind": "ui_component", "symbol": "FeedbackForm", "path": "client/src/FeedbackForm.jsx" },
+          { "kind": "express_endpoint", "method": "POST", "endpointPath": "/api/feedback", "path": "server/index.js" }
+        ]
+      }
+    ],
+    "forbidAnyResolvedWorkflow": true,
+    "relations": [
+      ["http_request", "matches_endpoint", "express_endpoint"],
+      ["express_route", "handled_by", "route_handler"]
+    ],
+    "identityRelations": [
+      {
+        "from": { "kind": "http_request", "method": "POST", "endpointPath": "/api/feedback", "path": "client/src/FeedbackForm.jsx" },
+        "relationType": "matches_endpoint",
+        "to": { "kind": "express_endpoint", "method": "POST", "endpointPath": "/api/feedback", "path": "server/index.js" }
+      }
+    ]
+  },
+  "c12-unsupported-python-flask": {
+    "status": "UNSUPPORTED",
+    "stack": null,
+    "origin": "synthetic-unsupported-control",
+    "license": "internal-codedna",
+    "workflows": [],
+    "forbidAnyResolvedWorkflow": true,
+    "forbidEndpointMatches": true,
+    "relations": [],
+    "identityRelations": []
+  }
+}

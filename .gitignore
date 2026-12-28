@@ -1,0 +1,68 @@
+# Environment files & private signing keys — NEVER commit these
+.env
+*.env
+.env.*
+!.env.example
+!server/.env.example
+!server/.env.defense.example
+.keys/
+server/.keys/
+*.pem
+*.key
+*.pfx
+*.p12
+*.jks
+
+# Dependencies
+node_modules/
+npm-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Build artifacts & caches
+dist/
+client/dist/
+build/
+.next/
+out/
+coverage/
+.nyc_output/
+
+# Runtime data, uploads, logs & temporary files
+server/data/
+server/uploads/*
+!server/uploads/temp/
+server/uploads/temp/*
+server/temp/*
+uploads/
+temp_repo/
+.runtime/
+logs/
+*.log
+*.tmp
+*.bak
+
+# Local database & binary artifacts
+*.db
+*.sqlite
+*.sqlite3
+*.wt
+*.bson
+*.exe
+*.dll
+*.node
+
+# Generated PDFs & archives (keep only synthetic test fixture)
+*.pdf
+*.zip
+!docs/evidence/demo-backup/codedna-synthetic-mern-demo.zip
+
+# IDE & OS
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+__pycache__/
+*.pyc

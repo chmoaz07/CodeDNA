@@ -1,0 +1,39 @@
+/* ============================================================
+   DependencyGraph.css — Enterprise Zinc/Indigo Architecture Map Styles
+   (Zero neon glow, zero pulsing animations)
+   ============================================================ */
+
+.dependency-react-flow .react-flow__controls {
+  background-color: #18181b !important;
+  border: 1px solid #27272a !important;
+  border-radius: 8px !important;
+  box-shadow: none !important;
+  overflow: hidden;
+}
+
+.dependency-react-flow .react-flow__controls-button {
+  background-color: #18181b !important;
+  border-bottom: 1px solid #27272a !important;
+  color: #a1a1aa !important;
+  fill: #a1a1aa !important;
+}
+
+.dependency-react-flow .react-flow__controls-button:hover {
+  background-color: #27272a !important;
+  color: #fafafa !important;
+  fill: #fafafa !important;
+}
+
+.dependency-react-flow .react-flow__controls-button svg {
+  fill: currentColor !important;
+}
+
+.dependency-react-flow .react-flow__minimap {
+  background-color: #111114 !important;
+  border: 1px solid #27272a !important;
+  border-radius: 8px !important;
+}
+
+.dependency-react-flow .react-flow__edge-path {
+  transition: opacity 0.15s ease, stroke 0.15s ease;
+}

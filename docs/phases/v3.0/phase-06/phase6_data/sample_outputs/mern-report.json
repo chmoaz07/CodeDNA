@@ -1,0 +1,746 @@
+{
+  "schema": "codedna.assessment-report/1",
+  "reportId": "rpt_6b13aff896ff73be98107512",
+  "revision": 1,
+  "issuedAt": "2026-12-05T06:32:32.202Z",
+  "previousDigest": null,
+  "amendment": null,
+  "participant": "Synthetic participant",
+  "project": "Order processing workspace",
+  "evidenceClass": "SYNTHETIC_TEST",
+  "snapshot": {
+    "schema": "codedna.individual-snapshot/1",
+    "assessmentId": "6b13aff896ff73be98107512",
+    "projectId": "6b13aff896ff73be9810750b",
+    "projectAssessmentId": "6b13aff89327e2d6c1f00c92",
+    "snapshotId": "snap_873e3067b842ef0dfc3698ab55063c4d597863a91518af25dda8dfc361865697",
+    "approvedAt": "2026-12-05T06:32:24.550Z",
+    "qualityRevision": 5,
+    "qualityDigest": "e3359ec548597068289ba79db329debf8952ef16ecf4edeca5856d4b8bf38f89",
+    "planDigest": "4261d33ecaa0685d6d8fdd74a0e9fb9b763ded9f5f831ef274d1bd15b7e00cc9",
+    "policies": {
+      "rubric": "codedna.assessment-rubric/3.0.0",
+      "viva": "codedna.viva/1",
+      "plan": "codedna.viva-plan/2",
+      "evidence": "codedna.assessment-evidence/2",
+      "scoring": "codedna.half-unit/1",
+      "analyzer": "1.1.0",
+      "rules": "codedna-quality-policy/2"
+    },
+    "criteria": [
+      {
+        "id": "PQ-01",
+        "name": "Architecture and integration",
+        "pillar": "PROJECT_QUALITY",
+        "level": 3,
+        "marks": 7.5,
+        "maximum": 10,
+        "decision": "CORRECT",
+        "evidenceIds": [],
+        "ruleIds": [
+          "ARC-01",
+          "ARC-02",
+          "ARC-03"
+        ],
+        "recommendationOrigin": null,
+        "proposedLevel": null,
+        "reviewedAt": "2026-12-05T06:32:24.569Z"
+      },
+      {
+        "id": "PQ-02",
+        "name": "Maintainability",
+        "pillar": "PROJECT_QUALITY",
+        "level": 3,
+        "marks": 7.5,
+        "maximum": 10,
+        "decision": "CORRECT",
+        "evidenceIds": [],
+        "ruleIds": [
+          "MNT-01",
+          "MNT-02",
+          "MNT-03"
+        ],
+        "recommendationOrigin": null,
+        "proposedLevel": null,
+        "reviewedAt": "2026-12-05T06:32:24.576Z"
+      },
+      {
+        "id": "PQ-03",
+        "name": "Reliability",
+        "pillar": "PROJECT_QUALITY",
+        "level": 3,
+        "marks": 7.5,
+        "maximum": 10,
+        "decision": "CORRECT",
+        "evidenceIds": [],
+        "ruleIds": [
+          "REL-01",
+          "REL-02",
+          "REL-03",
+          "REL-04"
+        ],
+        "recommendationOrigin": null,
+        "proposedLevel": null,
+        "reviewedAt": "2026-12-05T06:32:24.584Z"
+      },
+      {
+        "id": "PQ-04",
+        "name": "Security",
+        "pillar": "PROJECT_QUALITY",
+        "level": 3,
+        "marks": 7.5,
+        "maximum": 10,
+        "decision": "ADD_OBSERVATION",
+        "evidenceIds": [
+          "qf_5e6db58c2fea9044ad723d0e",
+          "qf_8df596134ed5d285e85f1010"
+        ],
+        "ruleIds": [
+          "SEC-01",
+          "SEC-02",
+          "SEC-03",
+          "SEC-04",
+          "SEC-05"
+        ],
+        "recommendationOrigin": null,
+        "proposedLevel": null,
+        "reviewedAt": "2026-12-05T06:32:24.591Z"
+      },
+      {
+        "id": "PQ-05",
+        "name": "Verification and readiness",
+        "pillar": "PROJECT_QUALITY",
+        "level": 3,
+        "marks": 7.5,
+        "maximum": 10,
+        "decision": "CORRECT",
+        "evidenceIds": [],
+        "ruleIds": [
+          "VER-01",
+          "VER-02",
+          "VER-03",
+          "VER-04"
+        ],
+        "recommendationOrigin": null,
+        "proposedLevel": null,
+        "reviewedAt": "2026-12-05T06:32:24.597Z"
+      },
+      {
+        "id": "DU-01",
+        "name": "Project understanding",
+        "pillar": "DEVELOPER_UNDERSTANDING",
+        "level": 4,
+        "marks": 10,
+        "maximum": 10,
+        "decision": "CONFIRM",
+        "evidenceIds": [
+          "vq_7df13b7ff148d49cff350665",
+          "vq_9319c786a9c1558fe6a45916"
+        ],
+        "ruleIds": [],
+        "recommendationOrigin": null,
+        "proposedLevel": 4,
+        "reviewedAt": "2026-12-05T06:32:24.536Z"
+      },
+      {
+        "id": "DU-02",
+        "name": "Architecture and technologies",
+        "pillar": "DEVELOPER_UNDERSTANDING",
+        "level": 4,
+        "marks": 10,
+        "maximum": 10,
+        "decision": "CORRECT",
+        "evidenceIds": [
+          "vq_a44a6d3b4e19a539371cced6",
+          "vq_806ae6aa823db77df34ace4c"
+        ],
+        "ruleIds": [],
+        "recommendationOrigin": null,
+        "proposedLevel": 4,
+        "reviewedAt": "2026-12-05T06:32:24.538Z"
+      },
+      {
+        "id": "DU-03",
+        "name": "Functional workflow",
+        "pillar": "DEVELOPER_UNDERSTANDING",
+        "level": 4,
+        "marks": 10,
+        "maximum": 10,
+        "decision": "CONFIRM",
+        "evidenceIds": [
+          "vq_e620bde4ac89397d33c96e60",
+          "vq_14a62c5f73dd63cc4e7827d3"
+        ],
+        "ruleIds": [],
+        "recommendationOrigin": null,
+        "proposedLevel": 4,
+        "reviewedAt": "2026-12-05T06:32:24.541Z"
+      },
+      {
+        "id": "DU-04",
+        "name": "Implementation understanding",
+        "pillar": "DEVELOPER_UNDERSTANDING",
+        "level": 4,
+        "marks": 10,
+        "maximum": 10,
+        "decision": "CONFIRM",
+        "evidenceIds": [
+          "vq_5ed64a7e0c988df6ee252771",
+          "vq_cefce5c834bfc0180ffcf9da"
+        ],
+        "ruleIds": [],
+        "recommendationOrigin": null,
+        "proposedLevel": 4,
+        "reviewedAt": "2026-12-05T06:32:24.544Z"
+      },
+      {
+        "id": "DU-05",
+        "name": "Problem-solving and modification",
+        "pillar": "DEVELOPER_UNDERSTANDING",
+        "level": 4,
+        "marks": 10,
+        "maximum": 10,
+        "decision": "CONFIRM",
+        "evidenceIds": [
+          "vq_bae9c21b73c3ab7ba25e7b48",
+          "vq_ce5b617018186922356f4646"
+        ],
+        "ruleIds": [],
+        "recommendationOrigin": null,
+        "proposedLevel": 4,
+        "reviewedAt": "2026-12-05T06:32:24.547Z"
+      }
+    ],
+    "reviewedEvidenceDigest": "0dfb27ff306b54a4da7ec4b5a15096196826d9264103085716e52ab4975c7781"
+  },
+  "snapshotDigest": "b96b2a49a03517a03ad4220f765d57effcb45e61d9bcc06498f96342fa55dc2f",
+  "marks": {
+    "projectQuality": {
+      "assessedMarks": 37.5,
+      "assessedMaximum": 50,
+      "subtotal": 37.5,
+      "maximum": 50,
+      "pending": []
+    },
+    "developerUnderstanding": {
+      "assessedMarks": 50,
+      "assessedMaximum": 50,
+      "subtotal": 50,
+      "maximum": 50,
+      "pending": []
+    },
+    "total": 87.5,
+    "maximum": 100
+  },
+  "projectIntelligence": {
+    "stack": "MERN",
+    "intake": "zip",
+    "commit": null,
+    "archiveHash": "e55d7d287ee6bc20d1c2178ac98fb8a33aa242935c8ab8d6ca0c0f3c495aeac7",
+    "contentHash": "2d987757b1e18df0aa365e087efb9bb7be2c92234494fcecb3deaf36ee33e8ab",
+    "files": 15,
+    "parsed": 11,
+    "eligible": 11,
+    "flows": [
+      {
+        "id": "flow_7116b3d6fd7ba8e0b40064ad",
+        "label": "orders",
+        "method": "POST",
+        "status": "RESOLVED_STATIC_WORKFLOW",
+        "evidenceIds": [
+          "ev_5cbac8fd5305eb4c0b2a5c59",
+          "ev_9b9a7742c3af9daef016b1fc",
+          "ev_0d8879919b9d5c2c9f7ad55a",
+          "ev_d6cce7161ab12eebf4115e72",
+          "ev_7937e1ad9c71e287828063af",
+          "ev_7116b3d6fd7ba8e0b40064ad",
+          "ev_d16a23d0a318ad47e73f2d2d",
+          "ev_52131d462724c55426ae73b0",
+          "ev_9d2ffdc808e28bb80d3b6df4",
+          "ev_6b03ccf7756f84514fbf29aa",
+          "ev_4cb31174eb282f1b35191ba2",
+          "ev_a3b77eadf0f2cadebe56ddc3",
+          "ev_70ab74b569b07f1ab9dce9d6"
+        ]
+      }
+    ],
+    "unresolvedFlows": 0
+  },
+  "quality": {
+    "totalFindings": 5,
+    "findings": [
+      {
+        "id": "qf_2cb8dc119080beee7b47202a",
+        "rule": "REL-04",
+        "title": "Server input validation",
+        "outcome": "OBSERVED_CONTROL",
+        "strength": "DIRECT",
+        "recommendation": "Check that the validator’s outcome controls the relevant operation.",
+        "locations": [
+          {
+            "path": "server/handlers/orders.js",
+            "startLine": 9,
+            "endLine": 9,
+            "factKind": "validation"
+          }
+        ],
+        "evidenceIds": [
+          "ev_6b03ccf7756f84514fbf29aa"
+        ]
+      },
+      {
+        "id": "qf_5e6db58c2fea9044ad723d0e",
+        "rule": "SEC-02",
+        "title": "Authentication mechanisms",
+        "outcome": "OBSERVED_CONTROL",
+        "strength": "DIRECT",
+        "recommendation": "Confirm the control is invoked on the routes that require authentication.",
+        "locations": [
+          {
+            "path": "server/handlers/orders.js",
+            "startLine": 7,
+            "endLine": 7,
+            "factKind": "authentication"
+          }
+        ],
+        "evidenceIds": []
+      },
+      {
+        "id": "qf_8df596134ed5d285e85f1010",
+        "rule": "SEC-03",
+        "title": "Authorization evidence",
+        "outcome": "OBSERVED_CONTROL",
+        "strength": "CORROBORATED",
+        "recommendation": "Verify that authenticated identity and access policy cover each restricted operation.",
+        "locations": [
+          {
+            "path": "server/handlers/orders.js",
+            "startLine": 8,
+            "endLine": 8,
+            "factKind": "authorization"
+          }
+        ],
+        "evidenceIds": [
+          "ev_6b03ccf7756f84514fbf29aa"
+        ]
+      },
+      {
+        "id": "qf_ce844c9bbff64c73d2a4db4c",
+        "rule": "VER-02",
+        "title": "Test links to project source",
+        "outcome": "OBSERVED_CONTROL",
+        "strength": "DIRECT",
+        "recommendation": "Confirm the test asserts behavior relevant to the imported implementation.",
+        "locations": [
+          {
+            "path": "server/orders.test.js",
+            "startLine": 1,
+            "endLine": 1,
+            "factKind": "test_import"
+          }
+        ],
+        "evidenceIds": []
+      },
+      {
+        "id": "qf_38aea847734a9af620476aab",
+        "rule": "VER-03",
+        "title": "Setup instructions",
+        "outcome": "OBSERVED_CONTROL",
+        "strength": "DIRECT",
+        "recommendation": "Verify that the documented commands and services describe the intended environment.",
+        "locations": [
+          {
+            "path": "README.md",
+            "startLine": 2,
+            "endLine": 2,
+            "factKind": "documentation"
+          }
+        ],
+        "evidenceIds": []
+      }
+    ],
+    "rules": [
+      {
+        "id": "ARC-01",
+        "outcome": "PASS"
+      },
+      {
+        "id": "ARC-02",
+        "outcome": "OBSERVED_CONTROL"
+      },
+      {
+        "id": "ARC-03",
+        "outcome": "PARTIAL_EVIDENCE"
+      },
+      {
+        "id": "MNT-01",
+        "outcome": "PASS"
+      },
+      {
+        "id": "MNT-02",
+        "outcome": "PASS"
+      },
+      {
+        "id": "MNT-03",
+        "outcome": "NOT_APPLICABLE"
+      },
+      {
+        "id": "REL-01",
+        "outcome": "OBSERVED_CONTROL"
+      },
+      {
+        "id": "REL-02",
+        "outcome": "PARTIAL_EVIDENCE"
+      },
+      {
+        "id": "REL-03",
+        "outcome": "OBSERVED_CONTROL"
+      },
+      {
+        "id": "REL-04",
+        "outcome": "PARTIAL_EVIDENCE"
+      },
+      {
+        "id": "SEC-01",
+        "outcome": "PARTIAL_EVIDENCE"
+      },
+      {
+        "id": "SEC-02",
+        "outcome": "PARTIAL_EVIDENCE"
+      },
+      {
+        "id": "SEC-03",
+        "outcome": "PARTIAL_EVIDENCE"
+      },
+      {
+        "id": "SEC-04",
+        "outcome": "NOT_ASSESSED"
+      },
+      {
+        "id": "SEC-05",
+        "outcome": "NOT_ASSESSED"
+      },
+      {
+        "id": "VER-01",
+        "outcome": "OBSERVED_CONTROL"
+      },
+      {
+        "id": "VER-02",
+        "outcome": "OBSERVED_CONTROL"
+      },
+      {
+        "id": "VER-03",
+        "outcome": "OBSERVED_CONTROL"
+      },
+      {
+        "id": "VER-04",
+        "outcome": "PARTIAL_EVIDENCE"
+      }
+    ],
+    "limitations": [
+      "Source observations do not verify runtime behavior, test success, coverage, security or an academic grade.",
+      "Unsupported constructs and dynamic behavior can leave applicable properties unresolved."
+    ]
+  },
+  "overview": {
+    "purpose": null,
+    "contextOrigin": "SOURCE_INFERRED_CONTEXT",
+    "features": [
+      "orders"
+    ],
+    "controls": [
+      "qf_2cb8dc119080beee7b47202a",
+      "qf_5e6db58c2fea9044ad723d0e",
+      "qf_8df596134ed5d285e85f1010"
+    ],
+    "concerns": []
+  },
+  "viva": {
+    "origin": "SYNTHETIC_SELECTION",
+    "questions": [
+      {
+        "questionId": "vq_7df13b7ff148d49cff350665",
+        "criterionId": "DU-01",
+        "question": "What practical problem does the orders feature help someone solve?",
+        "featureId": "flow_7116b3d6fd7ba8e0b40064ad",
+        "evidenceIds": [
+          "ev_5cbac8fd5305eb4c0b2a5c59",
+          "ev_7116b3d6fd7ba8e0b40064ad"
+        ],
+        "responses": [
+          {
+            "kind": "CORE",
+            "disposition": "COMMITTED",
+            "state": "ASSESSED",
+            "origin": "SYNTHETIC_TRANSPORT",
+            "assessmentVersion": "codedna.answer-assessment/2",
+            "proposedLevel": null
+          },
+          {
+            "kind": "FOLLOWUP",
+            "disposition": "COMMITTED",
+            "state": "ASSESSED",
+            "origin": "SYNTHETIC_TRANSPORT",
+            "assessmentVersion": "codedna.answer-assessment/3",
+            "proposedLevel": 4
+          }
+        ]
+      },
+      {
+        "questionId": "vq_9319c786a9c1558fe6a45916",
+        "criterionId": "DU-01",
+        "question": "When would someone use the orders feature in this project?",
+        "featureId": "flow_7116b3d6fd7ba8e0b40064ad",
+        "evidenceIds": [
+          "ev_5cbac8fd5305eb4c0b2a5c59",
+          "ev_7116b3d6fd7ba8e0b40064ad"
+        ],
+        "responses": [
+          {
+            "kind": "CORE",
+            "disposition": "COMMITTED",
+            "state": "ASSESSED",
+            "origin": "SYNTHETIC_TRANSPORT",
+            "assessmentVersion": "codedna.answer-assessment/2",
+            "proposedLevel": 4
+          }
+        ]
+      },
+      {
+        "questionId": "vq_a44a6d3b4e19a539371cced6",
+        "criterionId": "DU-02",
+        "question": "Which part of your application handles the screen for orders?",
+        "featureId": "flow_7116b3d6fd7ba8e0b40064ad",
+        "evidenceIds": [
+          "ev_5cbac8fd5305eb4c0b2a5c59"
+        ],
+        "responses": [
+          {
+            "kind": "CORE",
+            "disposition": "COMMITTED",
+            "state": "ASSESSED",
+            "origin": "SYNTHETIC_TRANSPORT",
+            "assessmentVersion": "codedna.answer-assessment/2",
+            "proposedLevel": 4
+          }
+        ]
+      },
+      {
+        "questionId": "vq_806ae6aa823db77df34ace4c",
+        "criterionId": "DU-02",
+        "question": "When handling orders, what does the server do and what happens to the data?",
+        "featureId": "flow_7116b3d6fd7ba8e0b40064ad",
+        "evidenceIds": [
+          "ev_6b03ccf7756f84514fbf29aa",
+          "ev_7116b3d6fd7ba8e0b40064ad",
+          "ev_4cb31174eb282f1b35191ba2"
+        ],
+        "responses": [
+          {
+            "kind": "CORE",
+            "disposition": "COMMITTED",
+            "state": "ASSESSED",
+            "origin": "SYNTHETIC_TRANSPORT",
+            "assessmentVersion": "codedna.answer-assessment/2",
+            "proposedLevel": 4
+          }
+        ]
+      },
+      {
+        "questionId": "vq_e620bde4ac89397d33c96e60",
+        "criterionId": "DU-03",
+        "question": "Starting in the interface, how does submitting orders reach the API and what does the server do next?",
+        "featureId": "flow_7116b3d6fd7ba8e0b40064ad",
+        "evidenceIds": [
+          "ev_5cbac8fd5305eb4c0b2a5c59",
+          "ev_7116b3d6fd7ba8e0b40064ad",
+          "ev_6b03ccf7756f84514fbf29aa"
+        ],
+        "responses": [
+          {
+            "kind": "CORE",
+            "disposition": "COMMITTED",
+            "state": "ASSESSED",
+            "origin": "SYNTHETIC_TRANSPORT",
+            "assessmentVersion": "codedna.answer-assessment/2",
+            "proposedLevel": 4
+          }
+        ]
+      },
+      {
+        "questionId": "vq_14a62c5f73dd63cc4e7827d3",
+        "criterionId": "DU-03",
+        "question": "After someone submits orders, what change would they expect to see?",
+        "featureId": "flow_7116b3d6fd7ba8e0b40064ad",
+        "evidenceIds": [
+          "ev_6b03ccf7756f84514fbf29aa",
+          "ev_4cb31174eb282f1b35191ba2"
+        ],
+        "responses": [
+          {
+            "kind": "CORE",
+            "disposition": "COMMITTED",
+            "state": "ASSESSED",
+            "origin": "SYNTHETIC_TRANSPORT",
+            "assessmentVersion": "codedna.answer-assessment/2",
+            "proposedLevel": 4
+          }
+        ]
+      },
+      {
+        "questionId": "vq_5ed64a7e0c988df6ee252771",
+        "criterionId": "DU-04",
+        "question": "Why does your project handle the data for orders on the server?",
+        "featureId": "flow_7116b3d6fd7ba8e0b40064ad",
+        "evidenceIds": [
+          "ev_6b03ccf7756f84514fbf29aa",
+          "ev_4cb31174eb282f1b35191ba2"
+        ],
+        "responses": [
+          {
+            "kind": "CORE",
+            "disposition": "COMMITTED",
+            "state": "ASSESSED",
+            "origin": "SYNTHETIC_TRANSPORT",
+            "assessmentVersion": "codedna.answer-assessment/2",
+            "proposedLevel": 4
+          }
+        ]
+      },
+      {
+        "questionId": "vq_cefce5c834bfc0180ffcf9da",
+        "criterionId": "DU-04",
+        "question": "What does your application need from the database for orders?",
+        "featureId": "flow_7116b3d6fd7ba8e0b40064ad",
+        "evidenceIds": [
+          "ev_4cb31174eb282f1b35191ba2"
+        ],
+        "responses": [
+          {
+            "kind": "CORE",
+            "disposition": "COMMITTED",
+            "state": "ASSESSED",
+            "origin": "SYNTHETIC_TRANSPORT",
+            "assessmentVersion": "codedna.answer-assessment/2",
+            "proposedLevel": 4
+          }
+        ]
+      },
+      {
+        "questionId": "vq_bae9c21b73c3ab7ba25e7b48",
+        "criterionId": "DU-05",
+        "question": "A user submits orders but sees no result. Where would you look first, and why?",
+        "featureId": "flow_7116b3d6fd7ba8e0b40064ad",
+        "evidenceIds": [
+          "ev_5cbac8fd5305eb4c0b2a5c59",
+          "ev_7116b3d6fd7ba8e0b40064ad",
+          "ev_6b03ccf7756f84514fbf29aa",
+          "ev_4cb31174eb282f1b35191ba2"
+        ],
+        "responses": [
+          {
+            "kind": "CORE",
+            "disposition": "COMMITTED",
+            "state": "ASSESSED",
+            "origin": "SYNTHETIC_TRANSPORT",
+            "assessmentVersion": "codedna.answer-assessment/2",
+            "proposedLevel": 4
+          }
+        ]
+      },
+      {
+        "questionId": "vq_ce5b617018186922356f4646",
+        "criterionId": "DU-05",
+        "question": "How would you show a helpful error when submitting orders cannot finish, and how would you check your change works?",
+        "featureId": "flow_7116b3d6fd7ba8e0b40064ad",
+        "evidenceIds": [
+          "ev_7116b3d6fd7ba8e0b40064ad",
+          "ev_6b03ccf7756f84514fbf29aa"
+        ],
+        "responses": [
+          {
+            "kind": "CORE",
+            "disposition": "COMMITTED",
+            "state": "ASSESSED",
+            "origin": "SYNTHETIC_TRANSPORT",
+            "assessmentVersion": "codedna.answer-assessment/2",
+            "proposedLevel": 4
+          }
+        ]
+      }
+    ]
+  },
+  "decisions": [
+    {
+      "action": "CORRECT",
+      "criterion": "PQ-01",
+      "level": 3,
+      "at": "2026-12-05T06:32:24.569Z"
+    },
+    {
+      "action": "CORRECT",
+      "criterion": "PQ-02",
+      "level": 3,
+      "at": "2026-12-05T06:32:24.576Z"
+    },
+    {
+      "action": "CORRECT",
+      "criterion": "PQ-03",
+      "level": 3,
+      "at": "2026-12-05T06:32:24.584Z"
+    },
+    {
+      "action": "ADD_OBSERVATION",
+      "criterion": "PQ-04",
+      "level": 3,
+      "at": "2026-12-05T06:32:24.591Z"
+    },
+    {
+      "action": "CORRECT",
+      "criterion": "PQ-05",
+      "level": 3,
+      "at": "2026-12-05T06:32:24.597Z"
+    },
+    {
+      "action": "CONFIRM",
+      "criterion": "DU-01",
+      "level": 4,
+      "at": "2026-12-05T06:32:24.536Z"
+    },
+    {
+      "action": "CORRECT",
+      "criterion": "DU-02",
+      "level": 4,
+      "at": "2026-12-05T06:32:24.538Z"
+    },
+    {
+      "action": "CONFIRM",
+      "criterion": "DU-03",
+      "level": 4,
+      "at": "2026-12-05T06:32:24.541Z"
+    },
+    {
+      "action": "CONFIRM",
+      "criterion": "DU-04",
+      "level": 4,
+      "at": "2026-12-05T06:32:24.544Z"
+    },
+    {
+      "action": "CONFIRM",
+      "criterion": "DU-05",
+      "level": 4,
+      "at": "2026-12-05T06:32:24.547Z"
+    },
+    {
+      "action": "ADOPT_QUALITY",
+      "criterion": null,
+      "level": null,
+      "at": "2026-12-05T06:32:24.606Z"
+    }
+  ],
+  "limitations": [
+    "Static analysis covers the submitted source and supported patterns. Runtime behavior requires separate observation.",
+    "Viva evidence records an individual explanation. A proposed modification was discussed; execution was not observed.",
+    "Source hashes identify captured content. They cannot establish who authored it. Rubric calibration awaits independent review."
+  ]
+}
